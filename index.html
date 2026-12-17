@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Vacaciones de invierno</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0b1f4d">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Vacaciones">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="icono.svg">
+  <link rel="apple-touch-icon" href="icono-180.png">
+  <style>
+    html, body { margin: 0; height: 100%; background: #0b1f4d; overflow: hidden; font-family: system-ui, sans-serif; }
+    iframe {
+      position: fixed;
+      top: env(safe-area-inset-top); left: 0;
+      width: 100%; height: calc(100% - env(safe-area-inset-top));
+      border: 0; background: #fff;
+    }
+    form {
+      display: none; box-sizing: border-box; height: 100%;
+      flex-direction: column; justify-content: center; gap: 14px;
+      max-width: 420px; margin: 0 auto; padding: 24px; color: #fff; text-align: center;
+    }
+    form img { width: 112px; height: 112px; border-radius: 24px; margin: 0 auto; }
+    form input, form button { font-size: 16px; padding: 12px; border-radius: 10px; border: 0; }
+    form button { background: #ffd24a; color: #0b1f4d; font-weight: 600; }
+    #error { color: #ffb3c1; min-height: 1.2em; margin: 0; }
+  </style>
+</head>
+<body>
+  <form id="liga">
+    <img src="icono-512.png" alt="">
+    <p>Pega la liga de la app que te compartió la familia. Solo se pide la primera vez.</p>
+    <input id="url" type="url" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off" required>
+    <p id="error"></p>
+    <button>Entrar</button>
+  </form>
+  <script>
+    // La liga de Apps Script no va en este archivo porque el repositorio es público:
+    // llega en el #fragmento (que no se envía al servidor) o se pega una vez, y se guarda solo en este celular.
+    const VALIDA = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/;
+    const CLAVE = 'urlApp';
+
+    function abrir(url) {
+      const marco = document.createElement('iframe');
+      marco.src = url;
+      marco.title = 'Vacaciones de invierno';
+      marco.allow = 'clipboard-write; fullscreen';
+      document.body.appendChild(marco);
+    }
+
+    const deLiga = decodeURIComponent(location.hash.replace(/^#app=/, ''));
+    if (VALIDA.test(deLiga)) localStorage.setItem(CLAVE, deLiga);
+    if (location.hash) history.replaceState(null, '', location.pathname);
+
+    const guardada = localStorage.getItem(CLAVE);
+    if (guardada && VALIDA.test(guardada)) {
+      abrir(guardada);
+    } else {
+      const form = document.getElementById('liga');
+      form.style.display = 'flex';
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        const url = document.getElementById('url').value.trim();
+        if (!VALIDA.test(url)) {
+          document.getElementById('error').textContent = 'Esa liga no parece la de la app. Debe terminar en /exec.';
+          return;
+        }
+        localStorage.setItem(CLAVE, url);
+        form.remove();
+        abrir(url);
+      });
+    }
+
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+  </script>
+</body>
+</html>

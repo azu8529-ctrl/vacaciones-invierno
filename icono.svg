@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b1f4d"/>
+      <stop offset="0.6" stop-color="#253a8a"/>
+      <stop offset="1" stop-color="#5b4fb5"/>
+    </linearGradient>
+    <linearGradient id="pino" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2fbf71"/>
+      <stop offset="1" stop-color="#127a45"/>
+    </linearGradient>
+    <linearGradient id="nieve" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#d9e6ff"/>
+    </linearGradient>
+    <radialGradient id="brillo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffe08a" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#ffe08a" stop-opacity="0"/>
+    </radialGradient>
+    <g id="cohete">
+      <g stroke-width="7" stroke-linecap="round">
+        <line x1="0" y1="-14" x2="0" y2="-40"/>
+        <line x1="0" y1="14" x2="0" y2="40"/>
+        <line x1="-14" y1="0" x2="-40" y2="0"/>
+        <line x1="14" y1="0" x2="40" y2="0"/>
+        <line x1="-10" y1="-10" x2="-28" y2="-28"/>
+        <line x1="10" y1="10" x2="28" y2="28"/>
+        <line x1="10" y1="-10" x2="28" y2="-28"/>
+        <line x1="-10" y1="10" x2="-28" y2="28"/>
+      </g>
+    </g>
+    <path id="copo" d="M0 -9V9M-7.8 -4.5L7.8 4.5M-7.8 4.5L7.8 -4.5" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/>
+  </defs>
+
+  <rect width="512" height="512" fill="url(#cielo)"/>
+
+  <!-- Los fuegos y el pino quedan dentro del 80% central para que el ícono adaptable de Android no los recorte. -->
+  <use href="#cohete" x="150" y="138" stroke="#ffd24a"/>
+  <use href="#cohete" stroke="#ff6fa8" transform="translate(378 118) scale(0.75)"/>
+  <use href="#cohete" stroke="#7fe3ff" transform="translate(396 214) scale(0.5)"/>
+
+  <g fill="#fff">
+    <circle cx="96" cy="230" r="3"/>
+    <circle cx="300" cy="88" r="2.5"/>
+    <circle cx="430" cy="300" r="3"/>
+    <circle cx="232" cy="200" r="2"/>
+  </g>
+  <use href="#copo" x="110" y="300"/>
+  <use href="#copo" x="420" y="372"/>
+  <use href="#copo" transform="translate(300 150) scale(0.7)"/>
+
+  <path d="M0 420 Q130 372 256 392 T512 384 V512 H0Z" fill="url(#nieve)"/>
+
+  <circle cx="256" cy="176" r="40" fill="url(#brillo)"/>
+  <rect x="242" y="388" width="28" height="30" rx="4" fill="#8a5a3b"/>
+  <path d="M256 186 L318 268 H290 L340 334 H306 L362 398 H150 L206 334 H172 L222 268 H194Z" fill="url(#pino)" stroke="#0e6338" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M214 286 Q256 306 300 280 M196 352 Q256 376 320 346" stroke="#ffd24a" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <g>
+    <circle cx="228" cy="292" r="8" fill="#ff4d6d"/>
+    <circle cx="286" cy="286" r="8" fill="#7fe3ff"/>
+    <circle cx="214" cy="356" r="8" fill="#ffd24a"/>
+    <circle cx="262" cy="368" r="8" fill="#ff4d6d"/>
+    <circle cx="310" cy="350" r="8" fill="#7fe3ff"/>
+    <circle cx="258" cy="244" r="7" fill="#ffd24a"/>
+  </g>
+  <path d="M256 150 L264.5 167.5 L284 170 L270 183.5 L273.5 203 L256 193.8 L238.5 203 L242 183.5 L228 170 L247.5 167.5Z" fill="#ffd24a" stroke="#f0a500" stroke-width="3" stroke-linejoin="round"/>
+</svg>
